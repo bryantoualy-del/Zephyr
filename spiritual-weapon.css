@@ -10,7 +10,8 @@
 }
 .spiritual-art {
   min-height: 155px;
-  background: linear-gradient(90deg, transparent 70%, #17263c), url("assets/poings-du-serment.webp") center / cover;
+  padding: 8px;
+  background: url("assets/poings-du-serment.webp?v=2") center / contain no-repeat content-box;
 }
 .spiritual-content { min-width: 0; padding: 12px; display: grid; gap: 7px; }
 .spiritual-heading, .spiritual-duration, .spiritual-controls {
@@ -28,9 +29,16 @@
 .spiritual-spell-state { display: block; margin-top: 6px; color: #bde7ff; }
 #spiritualWeaponCard[data-fx="strike"] .spiritual-art { animation: spiritual-strike .4s ease-out; }
 @keyframes spiritual-strike { 50% { filter: brightness(1.55); } }
+@media (min-width: 768px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) {
+  #combat > #spiritualWeaponCard {
+    grid-column: 1 / -1;
+    order: 1;
+    padding: 0;
+  }
+}
 @media (max-width: 540px) {
   #spiritualWeaponCard { grid-template-columns: 1fr; }
-  .spiritual-art { min-height: 96px; background-position: center 42%; }
+  .spiritual-art { min-height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #spiritualWeaponCard .spiritual-art { animation: none !important; }
