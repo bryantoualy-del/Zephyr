@@ -1,0 +1,11 @@
+/* RPG Connect MDL v1.0.0 - Crimson Ember. Background only.
+   Source: RPG-Connect@6927fe219f41e51232dc365e4f0e7407fc2d9e72
+   SHA-256: 2291bad8f5be5d75197de1e932d5f548b7a56ddd9bf081096733ea5bdff16175 */
+body {
+  background-color: #07080b;
+  background-image: linear-gradient(180deg, rgba(7,5,7,.10), rgba(10,5,6,.22)), url("assets/materials/v1.0.0/crimson-ember.webp");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
