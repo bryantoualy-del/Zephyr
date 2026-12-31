@@ -48,13 +48,14 @@
     {abbr: 'SAG', name: 'Sagesse', icon: 'wisdom'},
     {abbr: 'CHA', name: 'Charisme', icon: 'charisma'}
   ];
+  const nativeAbilities = window.__CompanionBridge.combatAbilities();
   const abilities = names.map(({abbr, icon}) => {
-    const ability = SOCIAL_ABILITIES.find(row => row.abbr === abbr);
+    const ability = nativeAbilities.find(row => row.abbr === abbr);
     return {...ability, icon, proficient: ability.saveProf,
       save: window.__CompanionBridge.saveProfile(abbr).modifier};
   });
   function test(ability) {
-    doSocialRoll(ability.name, ability.mod);
+    window.__CompanionBridge.rollAbility(ability.name, ability.mod);
   }
 
   function signed(value) {

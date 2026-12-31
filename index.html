@@ -580,7 +580,9 @@ window.__CompanionBridge.tableBlessing=()=>{
  const elapsed=S.turn-effect.started;
  if(elapsed>=0&&elapsed<10)return {id:effect.instance,room:effect.room,targets:effect.targets,remaining:10-elapsed};
 };
-window.ZephyrNative={makeAttackRoll,askHit,roll,addLog,ribbon,commitAttack};window.__CompanionBridge.saveProfile=ability=>({modifier:SOCIAL_ABILITIES.find(x=>x.abbr===ability)?.save});
+window.ZephyrNative={makeAttackRoll,askHit,roll,addLog,ribbon,commitAttack};
+window.__CompanionBridge.combatAbilities=()=>SOCIAL_ABILITIES.map(ability=>({...ability}));
+window.__CompanionBridge.rollAbility=doSocialRoll;window.__CompanionBridge.saveProfile=ability=>({modifier:SOCIAL_ABILITIES.find(x=>x.abbr===ability)?.save});
 window.__CompanionBridge.healthFeedback=r=>{var text=r.ok?r.results.map(x=>RPGHealth.formatResult(x)+' (demandé '+x.requestedAmount+')').join(' · '):r.error;S.log.unshift({turn:S.turn,title:r.source||'Soins',body:text,type:'resource',time:now()});S.log=S.log.slice(0,120);save();render();ribbon((r.ok?'Soins reçus':'Soin refusé')+' — '+text)};
 window.__CompanionBridge.adjustTurnDamage=delta=>{S.dmg=Math.max(0,(Number(S.dmg)||0)+delta);render()};
 window.__CompanionBridge.activateMue=(type,attackerId)=>{var input=$('binahMueType');var option=[...input.options].find(o=>o.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/s$/,'')===type.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/s$/,''));if(option)input.value=option.value;useBinahMue();S.binahMueAttackerId=attackerId;save();return S.binahMueImmunity};window.resumeZephyrAttack=()=>{if(S.rpgZephyrAttack)finishZephyrAttack(S.rpgZephyrAttack)};load();function init(){updateSmiteLevels();bind();restoreTitan();render();showScreen('combat')}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
