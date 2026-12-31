@@ -29,3 +29,14 @@ body #cc-turnbar-standard .cc-turn-reaction { --cc-active-border:#E879F9;color:#
   .app>#combatCharacteristics { grid-column:3;grid-row:1; }
 }
 .binah-sigil .rpg-asset-icon { width:58px;height:58px }
+
+@media (min-width:1100px) and (min-height:700px) and (orientation:landscape) {
+  body .app {
+    height:100dvh;min-height:0;padding-bottom:8px;
+    grid-template-rows:auto auto auto minmax(0,1fr);
+  }
+  .app > .content {
+    min-height:0;overflow:auto;overscroll-behavior:contain;
+    padding-bottom:10px;
+  }
+}

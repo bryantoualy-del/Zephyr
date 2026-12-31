@@ -618,5 +618,12 @@ window.__CompanionBridge.triggeredEffects=q=>{const before=q.before||{},a=q.atta
 <script>window.CompanionResultFocusConfig={name:"ZÉPHYR",sources:["#ribbonText"],labels:["#ribbon b"]};</script>
 <script src="companion-result-card.js?v=2.3"></script>
 <script src="./last-stand-visuals.js?v=1"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./companion-offline.js').catch(error => {
+    console.warn('Cache hors ligne RPG Connect indisponible', error);
+  });
+}
+</script>
 </body>
 </html>
