@@ -32,11 +32,23 @@ body #cc-turnbar-standard .cc-turn-reaction { --cc-active-border:#E879F9;color:#
 
 @media (min-width:1100px) and (min-height:700px) and (orientation:landscape) {
   body .app {
-    height:100dvh;min-height:0;padding-bottom:8px;
+    height:calc(100dvh - 8px);min-height:0;padding-bottom:8px;
     grid-template-rows:auto auto auto minmax(0,1fr);
   }
   .app > .content {
     min-height:0;overflow:auto;overscroll-behavior:contain;
     padding-bottom:10px;
   }
+}
+
+#combatCharacteristics .rpg-ds-characteristic > button {
+  border:1px solid #5a5c61;border-radius:4px;background:#171a20;color:#f6f0e6;
+}
+#combatCharacteristics .rpg-ds-characteristic[data-proficient=true] > button:last-child {
+  background:#183142;color:#bfe7ff;border-color:#64a5c1;
+}
+#combat > [data-combat-saves] {
+  grid-column:1/-1;justify-self:start;padding:6px 8px;
+  border:1px solid #414854;border-radius:8px;background:#171a20;
+  color:#f6f0e6;font-size:12px;
 }
