@@ -86,8 +86,9 @@ try{
   assert.equal(await page.locator('#titanAttackDamage').textContent(),'1d8+7');
   assert.equal(await page.locator('#titanGrow').isDisabled(),true);
   await page.waitForSelector('.titan-fx',{state:'detached'});
-  await page.locator('.cc-turn-rest').first().tap();
-  await page.locator('.companion-rest-go').tap();
+  await page.locator('.cc-turn-rest:visible').tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Repos court',exact:true}).tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Confirmer le repos court'}).tap();
   assert.equal(await page.locator('#titanGrow').isEnabled(),true);
   assert.deepEqual(await page.evaluate(()=>CompanionAPI.getState().resources.slots),before.resources.slots);
   for(const tab of ['arsenal','binah','social','journal','combat']){
@@ -252,8 +253,9 @@ async function checkRpgConnect(page){
     const stack=await page.locator('.zephyr-tablet-navigation').boundingBox();
     const banner=await page.locator('.rpg-session-banner').boundingBox();
     assert.ok(stack.y>=banner.y+banner.height,'connected RPG banner clears the sticky navigation');
-    await page.locator('.cc-turn-rest').first().tap();
-    await page.locator('.companion-rest-go').tap();
+    await page.locator('.cc-turn-rest:visible').tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Repos court',exact:true}).tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Confirmer le repos court'}).tap();
     await page.waitForFunction(()=>window.__CompanionBridge.read().titanReady);
     const start=events.length;
     await page.emulateMedia({reducedMotion:'no-preference'});
