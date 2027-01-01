@@ -91,7 +91,12 @@ try{
   assert.equal(await page.locator('#titanGrow').isEnabled(),true);
   assert.deepEqual(await page.evaluate(()=>CompanionAPI.getState().resources.slots),before.resources.slots);
   for(const tab of ['arsenal','binah','social','journal','combat']){
-    await page.locator('[data-nav="'+tab+'"]').tap();
+    if(tab==='binah' && await page.evaluate(()=>matchMedia('(min-width:960px) and (orientation:landscape)').matches)){
+      assert.equal(await page.locator('[data-nav="binah"]').isVisible(),false,'BINAH no longer a main section');
+      await page.locator('[data-ds-section="powers"]').tap();
+      await page.locator('.rpg-ds-secondary').getByRole('button',{name:'BINAH',exact:true}).tap();
+      assert.equal(await page.locator('[data-ds-section="powers"]').getAttribute('aria-current'),'page');
+    }else await page.locator('[data-nav="'+tab+'"]').tap();
     await page.waitForSelector('#'+tab+'.active');
     await checkWidth(page,width,tab);
   }
