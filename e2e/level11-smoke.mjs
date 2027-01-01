@@ -91,6 +91,8 @@ try{
     await page.locator('#turn-command-dropdown').getByRole('button',{name:'Confirmer le repos court'}).tap();
   assert.equal(await page.locator('#titanGrow').isEnabled(),true);
   assert.deepEqual(await page.evaluate(()=>CompanionAPI.getState().resources.slots),before.resources.slots);
+  const resultCard=page.locator('#companion-result-focus');
+  if(await resultCard.isVisible())await resultCard.getByRole('button').first().tap();
   for(const tab of ['arsenal','binah','social','journal','combat']){
     if(tab==='binah' && await page.evaluate(()=>matchMedia('(min-width:960px) and (orientation:landscape)').matches)){
       assert.equal(await page.locator('[data-nav="binah"]').isVisible(),false,'BINAH no longer a main section');
