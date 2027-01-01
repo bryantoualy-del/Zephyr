@@ -120,7 +120,7 @@ body.holy-shake{animation:holyShake .4s cubic-bezier(.36,.07,.19,.97) both}
 <link rel="stylesheet" href="design-system/characteristics/v1.0.1/characteristics.css">
 <link rel="stylesheet" href="companion-design-v1.css">
 </head>
-<body>
+<body data-ds-companion="zephyr">
 <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
 <div id="hitModal" class="hit-modal" aria-hidden="true"><div class="hit-box" role="dialog" aria-modal="true" aria-labelledby="hitTitle"><div class="hit-kicker">Résolution d’attaque</div><div class="hit-title" id="hitTitle">L’attaque touche ?</div><div class="hit-roll" id="hitRoll"></div><div class="hit-question">Le MJ confirme-t-il la touche ?</div><div class="hit-actions"><button id="hitYes" class="hit-yes" type="button">Touché</button><button id="hitNo" class="hit-no" type="button">Raté</button></div></div></div>
 <div id="ribbon"><b>Information</b><span id="ribbonText"></span></div>
@@ -133,7 +133,7 @@ body.holy-shake{animation:holyShake .4s cubic-bezier(.36,.07,.19,.97) both}
 <div class="hudbottom"><div class="slotstrip"><div class="slotmini"><span>N1</span><button type="button" data-slot-dec="1">−</button><b id="slotMini1">4/4</b><button type="button" data-slot-inc="1">+</button></div><div class="slotmini"><span>N2</span><button type="button" data-slot-dec="2">−</button><b id="slotMini2">3/3</b><button type="button" data-slot-inc="2">+</button></div><div class="slotmini"><span>N3</span><button type="button" data-slot-dec="3">−</button><b id="slotMini3">3/3</b><button type="button" data-slot-inc="3">+</button></div></div><button class="rollmode" id="rollModeBtn" type="button"><img class="rpg-asset-icon" src="assets/icons/gold/v1.0.1/webp/statistics/hit-dice.webp" alt="" aria-hidden="true"> <span>AUTO</span></button></div></section>
 <section class="rpg-ds-characteristics" id="combatCharacteristics" aria-label="Caractéristiques et jets de sauvegarde"><h2 class="rpg-ds-characteristics-heading">Caractéristiques</h2></section>
 <main class="content">
-<section class="screen active" id="combat"><details data-combat-saves><summary>Effets des JDS</summary></details><div class="section">Attaques</div>
+<section class="screen active" id="combat"><details data-combat-saves><summary>Effets</summary></details><div class="section">Attaques</div>
 <div class="card gold titan-attack-card" id="attackCard">
   <div class="titan-attack-head"><div class="title">Gantelets de Pierre du Titan</div><span class="titan-attack-badge" id="titanAttackMode">Taille normale</span></div>
   <div class="meta titan-attack-stats"><b>+13 au toucher</b> · <b id="titanAttackDamage">1d8+7</b> contondants magiques · <b class="titan-improved-smite">+1d8 radiant (Châtiment amélioré)</b> · <span id="attackCount">0/2 utilisées</span> · 2 attaques/action</div>
@@ -625,5 +625,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<link rel="stylesheet" href="navigation-v1.css?v=1.0.0"><style>:root{--ds-nav-surface:#291b1c;--ds-nav-edge:#714949;--ds-nav-selected:#69312c;--ds-nav-accent:#d59169;--ds-nav-ink:#f9e6d9;}</style><script src="navigation-v1.js?v=1.0.0"></script>
 </body>
 </html>
