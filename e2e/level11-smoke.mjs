@@ -86,12 +86,20 @@ try{
   assert.equal(await page.locator('#titanAttackDamage').textContent(),'1d8+7');
   assert.equal(await page.locator('#titanGrow').isDisabled(),true);
   await page.waitForSelector('.titan-fx',{state:'detached'});
-  await page.locator('.cc-turn-rest').first().tap();
-  await page.locator('.companion-rest-go').tap();
+  await page.locator('.cc-turn-rest:visible').tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Repos court',exact:true}).tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Confirmer le repos court'}).tap();
   assert.equal(await page.locator('#titanGrow').isEnabled(),true);
   assert.deepEqual(await page.evaluate(()=>CompanionAPI.getState().resources.slots),before.resources.slots);
+  const resultCard=page.locator('#companion-result-focus');
+  if(await resultCard.isVisible())await resultCard.getByRole('button').first().tap();
   for(const tab of ['arsenal','binah','social','journal','combat']){
-    await page.locator('[data-nav="'+tab+'"]').tap();
+    if(tab==='binah' && await page.evaluate(()=>matchMedia('(min-width:960px) and (orientation:landscape)').matches)){
+      assert.equal(await page.locator('[data-nav="binah"]').isVisible(),false,'BINAH no longer a main section');
+      await page.locator('[data-ds-section="powers"]').tap();
+      await page.locator('.rpg-ds-secondary').getByRole('button',{name:'BINAH',exact:true}).tap();
+      assert.equal(await page.locator('[data-ds-section="powers"]').getAttribute('aria-current'),'page');
+    }else await page.locator('[data-nav="'+tab+'"]').tap();
     await page.waitForSelector('#'+tab+'.active');
     await checkWidth(page,width,tab);
   }
@@ -247,8 +255,9 @@ async function checkRpgConnect(page){
     const stack=await page.locator('.zephyr-tablet-navigation').boundingBox();
     const banner=await page.locator('.rpg-session-banner').boundingBox();
     assert.ok(stack.y>=banner.y+banner.height,'connected RPG banner clears the sticky navigation');
-    await page.locator('.cc-turn-rest').first().tap();
-    await page.locator('.companion-rest-go').tap();
+    await page.locator('.cc-turn-rest:visible').tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Repos court',exact:true}).tap();
+    await page.locator('#turn-command-dropdown').getByRole('button',{name:'Confirmer le repos court'}).tap();
     await page.waitForFunction(()=>window.__CompanionBridge.read().titanReady);
     const start=events.length;
     await page.emulateMedia({reducedMotion:'no-preference'});
