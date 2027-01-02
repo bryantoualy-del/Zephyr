@@ -34,6 +34,8 @@ try{
    assert.equal(await manual.isVisible(),false);
    assert.equal(await states.isVisible(),true);
    assert.match(await states.textContent(),/^États : Aucun$/);
+   assert.equal(await page.locator('.cc-turn-effects').isVisible(),false);
+   assert.ok((await states.boundingBox()).height>=44);
    const bar=page.locator('#cc-turnbar-standard');
    assert.equal(await bar.getByText('Initiative').count(),0);
    const next=await bar.locator('.cc-turn-next').boundingBox();
@@ -64,7 +66,7 @@ try{
  await selectors.nth(0).click();assert.equal(await mode.inputValue(),'normal');
  assert.equal(await manual.evaluate(e=>e.classList.contains('manual')),false);
  assert.deepEqual(await page.evaluate(()=>CompanionAPI.getState().resources),resources);
- await page.locator('.cc-turn-effects').click();
+ await states.click();
  const dlg=page.locator('.cc-compact-effects[open]');
  await dlg.locator('[data-compact-condition="À terre"]').check();
  await dlg.getByRole('button',{name:'Appliquer les états'}).click();
@@ -79,6 +81,7 @@ try{
  assert.equal(await page.locator('#rollModeBtn').isVisible(),false);
  for(const button of await selectors.all()){const rect=await button.boundingBox();assert.ok(rect.width>=44&&rect.height>=44)}
  assert.equal(await states.isVisible(),false);
+ assert.equal(await page.locator('.cc-turn-effects').isVisible(),true);
  await shot('390x844');
  await page.evaluate(()=>scrollTo(0,420));
  await page.locator('.zephyr-mobile-header.is-pinned').waitFor();

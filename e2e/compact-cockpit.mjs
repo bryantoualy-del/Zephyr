@@ -24,7 +24,7 @@ try{
  await page.waitForFunction(()=>window.CompanionCompact&&window.CompanionSaveUI);
  const id=await page.evaluate(()=>window.__CompanionBridge.id);
  const btn=page.locator(id==='rufus'?'[data-save-quick]':'.rpg-ds-characteristic button:last-child').first();
- const effects=page.locator('.cc-turn-effects');
+ const effects=page.locator('.zephyr-tablet-states:visible, .cc-turn-effects:visible');
  const dlg=page.locator('.cc-compact-effects[open]');
  const inputs=dlg.locator('fieldset').last().locator('input');
  const base=await page.evaluate(()=>window.__CompanionBridge.saveProfile('FOR',{conditions:[]}).modifier);

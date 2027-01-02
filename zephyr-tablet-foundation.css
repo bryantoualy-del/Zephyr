@@ -37,7 +37,8 @@
   .app>.hud .slotmini b { min-width:18px;font-size:10px; }
   body:has(#combat.active):not(.rpg-group-visible) .app>.hud #rollModeBtn { display:none; } /* The tablet proxy invokes this native control. */
   .app>.hud #rollModeBtn {min-height:44px;} /* Keep global manual mode accessible outside combat. */
-  .app>.hud .zephyr-tablet-states { display:block;grid-column:1/-1;grid-row:4;font-size:11px;color:#d9d3ca;padding:2px 6px;border-top:1px solid #343b45;overflow-wrap:anywhere; }
+  .app>.hud .zephyr-tablet-states { display:block;grid-column:1/-1;grid-row:4;min-height:44px;text-align:left;font-size:11px;color:#d9d3ca;padding:2px 6px;border:1px solid #343b45;border-radius:5px;background:#14181e;cursor:pointer;overflow-wrap:anywhere; }
+  #cc-turnbar-standard[data-compact] .cc-turn-effects {display:none!important;}
   #combatCharacteristics { align-self:stretch;border:1px solid #343b45;background:linear-gradient(145deg,#171a20,#0d1014);padding:6px; }
   #combatCharacteristics .rpg-ds-characteristic { align-content:center; }
   #combatCharacteristics .rpg-ds-characteristic > strong { min-height:29px;grid-template-columns:auto auto auto;grid-template-rows:1fr;column-gap:3px;padding:0 1px; }
@@ -45,8 +46,8 @@
   #combatCharacteristics .rpg-ds-characteristic > strong > span { grid-area:1/2;font-size:10px; }
   #combatCharacteristics .rpg-ds-characteristic > strong > b { grid-area:1/3;font-size:13px; }
   #combatCharacteristics .rpg-ds-characteristic > button { border-radius:5px; }
-  #cc-turnbar-standard[data-compact] { grid-template-columns: .75fr 1fr 1fr 1fr .95fr .8fr 1.3fr 1.2fr .8fr 1.3fr!important;gap:4px!important; }
-  body.rpg-table-free #cc-turnbar-standard[data-compact]:has(.cc-turn-local:not([hidden])) {grid-template-columns: .75fr repeat(3,1fr) .95fr .8fr 1.2fr 1.1fr .8fr 1.2fr 1.3fr!important;}
+  #cc-turnbar-standard[data-compact] { grid-template-columns: .75fr 1fr 1fr 1fr .95fr .8fr 1.4fr .8fr 1.3fr!important;gap:4px!important; }
+  body.rpg-table-free #cc-turnbar-standard[data-compact]:has(.cc-turn-local:not([hidden])) {grid-template-columns: .75fr repeat(3,1fr) .95fr .8fr 1.3fr .8fr 1.2fr 1.3fr!important;}
   #cc-turnbar-standard .cc-turn-rest {order:8;}
   #cc-turnbar-standard .cc-turn-local {order:9;}
   #cc-turnbar-standard .cc-turn-next {order:10;border-color:#e5b85f!important;background:linear-gradient(135deg,#e5b85f,#ac8136)!important;color:#161109!important;}

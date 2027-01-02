@@ -44,7 +44,11 @@
     nativeMode.addEventListener('change',syncMode);
     new MutationObserver(syncMode).observe(manual,{attributes:true,attributeFilter:['class']});
     syncMode();
-    const states = document.createElement('div');
+    const states = document.createElement('button');
+    states.type='button';
+    states.setAttribute('aria-haspopup','dialog');
+    states.onclick=()=>document.querySelector('.cc-turn-effects')?.click();
+    document.querySelector('.cc-compact-effects')?.addEventListener('close',()=>{if(states.getBoundingClientRect().width)states.focus({preventScroll:true});});
     states.className = 'zephyr-tablet-states';
     states.setAttribute('aria-live','polite');
     document.querySelector('.app > .hud').append(states);
