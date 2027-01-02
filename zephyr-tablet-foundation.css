@@ -1,0 +1,89 @@
+/* Chantier 02 — validated tablet foundation. Header/navigation layout is landscape-only; portrait selectors follow the approved mobile mockup. */
+.zephyr-tablet-roll,.zephyr-tablet-states { display:none; }
+@media (min-width:1100px) and (min-height:700px) and (orientation:landscape) {
+  body:not(.zephyr-mobile-cockpit) .app {
+    grid-template-columns:minmax(0,22fr) minmax(0,40fr) minmax(0,40fr);
+    gap:6px; padding-top:10px;
+  }
+  .app>.top,.app>.hud,#combatCharacteristics { border-radius:8px; }
+  .app>.hud { padding:6px; gap:3px; align-content:start; }
+  .app>.hud .hudrow,.app>.hud .vitalsbar { display:contents; }
+  .app>.hud .hudrow .chip:last-child { display:none; } /* Tour is in the turnbar; preserve native value for its adapter. */
+  .app>.hud .hudrow .chip { min-height:44px; padding:3px 5px; }
+  .app>.hud .hudrow .chip.hp { grid-column:1/3;grid-row:1; }
+  .app>.hud .hudrow .chip.temp { grid-column:6/8;grid-row:1; }
+  .app>.hud .hudrow .chip:nth-child(3) { grid-column:11/13;grid-row:1; }
+  .app>.hud .hudrow .chip:nth-child(3) [data-local-ac] {max-width:100%;}
+  .app>.hud .hudrow .chip:nth-child(3) small {font-size:8px;white-space:nowrap;}
+  .app>.hud .hudrow .chip:nth-child(3) [data-effective-ac] {font-size:8px;white-space:nowrap;}
+  .app>.hud .vitalsbar .hpquick {grid-column:3/6;grid-row:1;}
+  .app>.hud .vitalsbar .tempctl {grid-column:8/11;grid-row:1;}
+  .app>.hud .vitalsbar .vitalctl span {display:none;} /* dégâts in turnbar; temp value above native controls */
+  .app>.hud .ds-secondary-stats {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px;
+  }
+  .app>.hud .ds-secondary-stats > span {
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; min-height:23px;
+    border:1px solid #343b45;border-radius:4px; white-space:nowrap; font-size:10px;
+  }
+  .app>.hud .ds-secondary-stats > span .rpg-asset-icon { margin:0;width:13px;height:13px; }
+  .app>.hud .vitalctl { padding:0 3px;min-height:44px;gap:3px; }
+  .app>.hud .vitalctl button { min-height:44px;min-width:44px; padding:3px 4px; }
+  .app>.hud .vitalctl span { font-size:9px;white-space:normal;text-align:center; }
+  .app>.hud .hudbottom { margin:0;display:grid;grid-template-columns:1fr;grid-row:3; }
+  .app>.hud .slotstrip { gap:3px; }
+  .app>.hud .slotmini { min-height:44px;padding:0 2px;gap:2px; }
+  .app>.hud .slotmini button { min-width:44px;min-height:44px;width:44px;height:44px;border-radius:6px; }
+  .app>.hud .slotmini b { min-width:18px;font-size:10px; }
+  body:has(#combat.active):not(.rpg-group-visible) .app>.hud #rollModeBtn { display:none; } /* The tablet proxy invokes this native control. */
+  .app>.hud #rollModeBtn {min-height:44px;} /* Keep global manual mode accessible outside combat. */
+  .app>.hud .zephyr-tablet-states { display:block;grid-column:1/-1;grid-row:4;min-height:44px;text-align:left;font-size:11px;color:#d9d3ca;padding:2px 6px;border:1px solid #343b45;border-radius:5px;background:#14181e;cursor:pointer;overflow-wrap:anywhere; }
+  #cc-turnbar-standard[data-compact] .cc-turn-effects {display:none!important;}
+  #combatCharacteristics { align-self:stretch;border:1px solid #343b45;background:linear-gradient(145deg,#171a20,#0d1014);padding:6px; }
+  #combatCharacteristics .rpg-ds-characteristic { align-content:center; }
+  #combatCharacteristics .rpg-ds-characteristic > strong { min-height:29px;grid-template-columns:auto auto auto;grid-template-rows:1fr;column-gap:3px;padding:0 1px; }
+  #combatCharacteristics .rpg-ds-characteristic > strong > img { grid-area:1/1; width:19px;height:24px; }
+  #combatCharacteristics .rpg-ds-characteristic > strong > span { grid-area:1/2;font-size:10px; }
+  #combatCharacteristics .rpg-ds-characteristic > strong > b { grid-area:1/3;font-size:13px; }
+  #combatCharacteristics .rpg-ds-characteristic > button { border-radius:5px; }
+  #cc-turnbar-standard[data-compact] { grid-template-columns: .75fr 1fr 1fr 1fr .95fr .8fr 1.4fr .8fr 1.3fr!important;gap:4px!important; }
+  body.rpg-table-free #cc-turnbar-standard[data-compact]:has(.cc-turn-local:not([hidden])) {grid-template-columns: .75fr repeat(3,1fr) .95fr .8fr 1.3fr .8fr 1.2fr 1.3fr!important;}
+  #cc-turnbar-standard .cc-turn-rest {order:8;}
+  #cc-turnbar-standard .cc-turn-local {order:9;}
+  #cc-turnbar-standard .cc-turn-next {order:10;border-color:#e5b85f!important;background:linear-gradient(135deg,#e5b85f,#ac8136)!important;color:#161109!important;}
+  #cc-turnbar-standard .cc-turn-action:not(.is-used) {border-color:#f5c542;color:#f5c542;}
+  #cc-turnbar-standard .cc-turn-bonus:not(.is-used) {border-color:#22d3ee;color:#22d3ee;}
+  #cc-turnbar-standard .cc-turn-reaction:not(.is-used) {border-color:#e879f9;color:#e879f9;}
+  #cc-turnbar-standard .cc-turn-action.is-used,#cc-turnbar-standard .cc-turn-bonus.is-used,#cc-turnbar-standard .cc-turn-reaction.is-used {opacity:.65;}
+  #attackCard .attack-roll-choice {display:none;}
+  #attackCard .zephyr-tablet-roll {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 48px;gap:4px;margin-top:8px;}
+  #attackCard .zephyr-tablet-roll button {
+    border:1px solid #5a5c61;border-radius:6px;background:#14181e;color:#f6f0e6;
+    min-height:44px;font:700 12px/1.1 system-ui,sans-serif;cursor:pointer;padding:4px;
+  }
+  #attackCard .zephyr-tablet-roll button[aria-pressed=true] {
+    border-color:#e5b85f;background:#392a1b;color:#f8e4ba;
+  }
+  #attackCard .zephyr-tablet-roll img { width:20px;height:20px;object-fit:contain; }
+  .rpg-ds-secondary {flex:0 1 auto;justify-content:flex-start;border:0;background:none;}
+  .rpg-ds-secondary button {min-height:44px;padding-inline:14px;}
+  .rpg-ds-native-context > :is(.combat-tabs,.combat-subtabs){flex:0 1 auto!important;}
+  .rpg-ds-native-context > :is(.combat-tabs,.combat-subtabs)>button {flex:0 1 auto!important;min-height:44px!important;padding-inline:14px;}
+}
+
+/* The approved portrait mockup also uses the three modes and a manual toggle.
+   Keep the same single-row footprint and preserve the existing cockpit ordering. */
+@media(max-width:699px) and (orientation:portrait){
+  .zephyr-mobile-cockpit #attackCard .attack-roll-choice {display:none;}
+  .zephyr-mobile-cockpit #attackCard .zephyr-tablet-roll {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:4px;margin:6px 0;
+  }
+  .zephyr-mobile-cockpit #attackCard .zephyr-tablet-roll button {
+    border:1px solid #64503d;border-radius:7px;background:#211e23;color:#e6c58c;
+    min-height:44px;font:700 10px/1.1 system-ui,sans-serif;cursor:pointer;padding:2px;
+  }
+  .zephyr-mobile-cockpit #attackCard .zephyr-tablet-roll button[aria-pressed=true] {
+    border-color:#e5b85f;background:#392a1b;color:#f8e4ba;
+  }
+  .zephyr-mobile-cockpit #attackCard .zephyr-tablet-roll img { width:20px;height:20px;object-fit:contain; }
+}
