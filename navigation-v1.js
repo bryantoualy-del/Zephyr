@@ -20,7 +20,8 @@
   function decorate(button,key){
     main[key]=button;
     button.dataset.dsSection=key;
-    button.innerHTML='<img class="ds-nav-icon" src="assets/icons/shared/v1.0.0/'+icons[key]+'" alt="" aria-hidden="true"><span>'+titles[key]+'</span>';
+    const icon=name==='zephyr'&&key==='combat'?'assets/icons/gold/v1.0.1/webp/actions/attack.webp':'assets/icons/shared/v1.0.0/'+icons[key];
+    button.innerHTML='<img class="ds-nav-icon" src="'+icon+'" alt="" aria-hidden="true"><span>'+titles[key]+'</span>';
   }
   if(config.v3){
     main.combat=nav.querySelector('[data-tab=combat]');
